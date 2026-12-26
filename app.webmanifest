@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "词谱宇宙 · 高频英语",
+  "short_name": "词谱宇宙",
+  "description": "按词频学习 10,000 个英语单词，逐个点亮自己的星图。",
+  "lang": "zh-CN",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050815",
+  "theme_color": "#090d20",
+  "icons": [
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ],
+  "shortcuts": [{"name":"开始精学","url":"./?learn=resume"},{"name":"从第一个词开始","url":"./?learn=1"}]
+}
