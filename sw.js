@@ -1,6 +1,6 @@
 const scopeURL=self.registration.scope;
 const family='word-atlas-'+scopeURL+'-';
-const version=family+'7f5854f2b7cdaf80';
+const version=family+'cb13a64d7ef18dc6';
 const entry=new URL('index.html',scopeURL).href;
 const assets=['index.html','voice-map.js','quick.js','neural-worker.js','ort.wasm.min.js','ort-wasm-simd-threaded.mjs','ort-wasm-simd-threaded.wasm','app.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'].map(path=>new URL(path,scopeURL).href);
 self.addEventListener('install',event=>{
