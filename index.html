@@ -1998,24 +1998,27 @@ function otherChoices(i,english=false){
 }
 function prepare(){
   const w=word(chosen),cn=W[chosen][2],guide=itemFor(LESSONS);
+  const conceal=clue=>clue.replace(new RegExp('\\b'+escReg(w)+'\\b','ig'),'___');
   let q2=guide?.quiz,kind='语境应用';
+  // A spoken pronunciation question would give away its phonetic answer.
+  if(q2?.[1]?.[0]?.startsWith('/'))q2=null;
   if(!q2){
     const pattern='\\b'+escReg(w)+'\\b',match=new RegExp(pattern,'i');
     const example=examplesFor().find(e=>match.test(e.en)),opts=otherChoices(chosen,true);
     if(example){
       const blank=example.en.replace(new RegExp(pattern,'ig'),'___');
-      q2=[blank+'\n'+(example.zh||'提示　'+cn),opts,example.en];
+      q2=[blank+'\n'+conceal(example.zh||'提示　'+cn),opts,example.en];
     }else{
       kind='语义匹配';
       const gloss=itemFor(SENSES)?.[0]?.[1];
       const clue=gloss&&!match.test(gloss)?gloss+'\n'+cn:cn;
-      q2=['哪一个英文单词符合这个意思？\n'+clue,opts,w+'　'+cn];
+      q2=['哪一个英文单词符合这个意思？\n'+conceal(clue),opts,w+'　'+cn];
     }
   }
   round={wordId:chosen,step:0,firstTry:[],answered:false,helpUsed:false,passed:false,questions:[
     {kind:'辨认词义',prompt:'听发音，选出对应的词义。',options:otherChoices(chosen),why:cn},
     {kind,prompt:q2[0],options:q2[1],why:q2[2]},
-    {kind:'回忆拼写',prompt:cn,options:[w],why:w+'　/'+W[chosen][1]+'/'}
+    {kind:'回忆拼写',prompt:conceal(cn),options:[w],why:w+'　/'+W[chosen][1]+'/'}
   ].map(q=>({...q,answer:q.options[0],options:randomize(q.options)}))};
 }
 function hasSpeech(text){
@@ -2063,7 +2066,9 @@ function testWord(){
   let next;
   function answer(value,b){
     if(!current()||session.answered)return;
-    const right=value.trim().toLowerCase().replace(/[’]/g,"'")===q.answer.toLowerCase();
+    const spelling=s=>s.trim().toLowerCase().replace(/[‘’]/g,"'");
+    if(!spelling(value))return;
+    const right=step===2?spelling(value)===spelling(q.answer):value===q.answer;
     if(session.firstTry[step]==null)session.firstTry[step]=right;
     if(!right){
       rule.textContent='本轮可继续练习，点亮需重新完成三题。';
