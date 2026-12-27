@@ -2,7 +2,7 @@ OrbitLex • Offline speech and translation tools
 The app plays synthesized speech for fixed English content. No personal voice, microphone or user-entered text is used. The speech audio is not a recording of a human narrator.
 Kokoro-82M by hexgrad, licensed under Apache 2.0. https://huggingface.co/hexgrad/Kokoro-82M
 ONNX Community conversion (Kokoro v1.0), licensed under Apache 2.0. https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX
-Included voices: am_michael and (iOS) bm_george. The quantized ONNX graph was modified to expose phoneme timing and pause the introductory carrier. Playback trims the carrier, normalizes the volume and fades the edges. Some common phrases are rendered in advance and compressed as AAC.
+Included voices: custom blends of af_heart, af_bella and (iOS) bf_emma. The earlier web asset am_michael is no longer used. The quantized ONNX graph was modified to expose phoneme timing and pause the introductory carrier. Playback trims the carrier, normalizes the volume and fades the edges. Some common phrases are rendered in advance and compressed as AAC.
 Build-time pronunciation normalization uses Misaki (hexgrad) and eSpeak NG. https://github.com/hexgrad/misaki • https://github.com/espeak-ng/espeak-ng
 The pronunciation guide selects one common reading for study. Other pronunciations, word senses and regional accents exist.
 Portions of Chinese example translations were produced offline using Helsinki-NLP/opus-mt-en-zh with editing. https://huggingface.co/Helsinki-NLP/opus-mt-en-zh
